@@ -52,18 +52,18 @@ export const CATEGORIES = [
 export const RICE_DRESSING = {
   id: 'rice-dressing-base',
   isEssential: true,
-  portionMode: 'batch',
+  portionMode: 'grams',
   name: {
     eng: 'Classic Sushi Rice Dressing',
     ua: 'Класична заправка для рису',
   },
   description: {
-    eng: 'Balanced rice vinegar, sugar, and salt emulsion calibrated per 1 kg of warm cooked sushi rice (Katana ratio).',
-    ua: 'Збалансована заправка з рисового оцту, цукру та солі у пропорції на 1 кг готового теплого рису (за рецептом Katana).',
+    eng: 'Balanced rice vinegar, sugar, and salt calibrated per grams of warm cooked sushi rice (base: 1000 g -> 100 ml vinegar, 70 g sugar, 12 g salt).',
+    ua: 'Збалансована заправка з рисового оцту, цукру та солі від ваги готового рису (база: 1000 г -> 100 мл оцту, 70 г цукру, 12 г солі).',
   },
   prepTime: 10,
   difficulty: 'easy',
-  basePortions: 1,
+  basePortions: 1000,
   image:
     'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
   ingredients: [
@@ -85,6 +85,52 @@ export const RICE_DRESSING = {
       'Важливо: не доводьте суміш до кипіння, щоб не випарувався аромат оцту.',
       'Зніміть сотейник із вогню й охолодіть заправку до кімнатної температури.',
       'Рівномірно полийте ще теплий щойно зварений рис та обережно перемішайте деревʼяною лопаткою ріжучими рухами, не пошкоджуючи зерна.',
+    ],
+  },
+};
+
+export const RICE_COOKING = {
+  id: 'rice-cooking-base',
+  isEssential: true,
+  portionMode: 'grams',
+  name: {
+    eng: 'Sushi Rice Preparation',
+    ua: 'Готування рису',
+  },
+  description: {
+    eng: 'Choose the target weight of cooked rice in grams. Dry rice and water are automatically scaled using the ~2.3x swelling ratio (Katana method).',
+    ua: 'Оберіть потрібну вагу готового рису в грамах. Сухий рис і вода розраховуються автоматично з урахуванням коефіцієнта набухання ~2.3x (за методом Katana).',
+  },
+  prepTime: 40,
+  difficulty: 'easy',
+  basePortions: 1000,
+  image:
+    'https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?auto=format&fit=crop&w=800&q=80',
+  ingredients: [
+    { id: 'dry-rice', name: { eng: 'Dry sushi rice (round-grain)', ua: 'Сухий рис для суші (круглозернистий)' }, amount: 435, unit: { eng: 'g', ua: 'г' } },
+    { id: 'water', name: { eng: 'Cold water for cooking', ua: 'Холодна вода для варіння' }, amount: 520, unit: { eng: 'ml', ua: 'мл' } },
+    { id: 'vinegar', name: { eng: 'Rice vinegar (for dressing)', ua: 'Рисовий оцет (для заправки)' }, amount: 100, unit: { eng: 'ml', ua: 'мл' } },
+    { id: 'sugar', name: { eng: 'Sugar (for dressing)', ua: 'Цукор (для заправки)' }, amount: 70, unit: { eng: 'g', ua: 'г' } },
+    { id: 'salt', name: { eng: 'Salt (for dressing)', ua: 'Сіль (для заправки)' }, amount: 12, unit: { eng: 'g', ua: 'г' } },
+  ],
+  steps: {
+    eng: [
+      'Rinse the dry round-grain rice thoroughly in cold water 5–7 times until the water turns almost clear.',
+      'Drain well and transfer the rice to a heavy-bottomed pot with the measured cold water (ratio ~1 : 1.2).',
+      'Optionally soak for 15 minutes so the grains absorb moisture evenly.',
+      'Cover tightly with a lid and bring to a boil over medium-high heat. Do not lift the lid.',
+      'Reduce heat to the lowest setting and simmer gently for 12–15 minutes until the water is absorbed.',
+      'Turn off the heat and let the rice steam, covered, for 10–15 minutes.',
+      'Transfer the warm rice to a wide bowl, drizzle with cooled sushi rice dressing, and fold gently with slicing motions while cooling to body temperature.',
+    ],
+    ua: [
+      'Ретельно промийте сухий круглозернистий рис у холодній воді 5–7 разів, доки вода не стане майже прозорою.',
+      'Злийте воду й пересипте рис у каструлю з товстим дном, заливши відміряною холодною водою (пропорція ~1 : 1.2).',
+      'За бажанням замочіть рис на 15 хвилин, щоб зерна рівномірно наситилися вологою.',
+      'Щільно накрийте кришкою та доведіть до кипіння на середньо-сильному вогні. Не відкривайте кришку.',
+      'Зменште вогонь до мінімуму та варіть 12–15 хвилин, доки вся вода не вбереться.',
+      'Вимкніть вогонь і залиште рис під кришкою ще на 10–15 хвилин для настоювання.',
+      'Перекладіть теплий рис у широку миску, рівномірно полийте охолодженою заправкою та акуратно перемішайте ріжучими рухами, даючи рису охолонути до кімнатної температури.',
     ],
   },
 };

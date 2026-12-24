@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronRight, Droplets, X } from 'lucide-react';
+import { ChevronRight, Droplets, Flame, X } from 'lucide-react';
 
 const EASING = [0.22, 1, 0.36, 1];
 
@@ -11,6 +11,7 @@ export default function BurgerDrawer({
   activeCategory,
   onSelectCategory,
   onOpenRiceDressing,
+  onOpenRiceCooking,
   lang,
   t,
 }) {
@@ -113,22 +114,41 @@ export default function BurgerDrawer({
                   {t.essentialsLabel}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpenRiceDressing();
-                    onClose();
-                  }}
-                  className="group flex w-full items-center justify-between rounded-md border border-transparent px-3 py-3 text-left text-[#9A9AA0] transition-colors hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-[#EAEAE6]"
-                >
-                  <div className="flex items-center gap-3">
-                    <Droplets className="h-4 w-4 text-[#C86D51]" />
-                    <span className="text-sm font-medium">
-                      {t.riceDressingMenu}
-                    </span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-[#9A9AA0]/50 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </button>
+                <div className="flex flex-col gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenRiceCooking();
+                      onClose();
+                    }}
+                    className="group flex w-full items-center justify-between rounded-md border border-transparent px-3 py-3 text-left text-[#9A9AA0] transition-colors hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-[#EAEAE6]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Flame className="h-4 w-4 text-[#C86D51]" />
+                      <span className="text-sm font-medium">
+                        {t.cookRiceMenu}
+                      </span>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-[#9A9AA0]/50 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenRiceDressing();
+                      onClose();
+                    }}
+                    className="group flex w-full items-center justify-between rounded-md border border-transparent px-3 py-3 text-left text-[#9A9AA0] transition-colors hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-[#EAEAE6]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Droplets className="h-4 w-4 text-[#C86D51]" />
+                      <span className="text-sm font-medium">
+                        {t.riceDressingMenu}
+                      </span>
+                    </div>
+                    <ChevronRight className="h-4 w-4 text-[#9A9AA0]/50 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
+                </div>
               </div>
             </div>
           </motion.aside>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronRight, Droplets, Search, X } from 'lucide-react';
-import { CATEGORIES, RICE_DRESSING, ROLLS } from './data/rolls';
+import { Search, X } from 'lucide-react';
+import { CATEGORIES, RICE_COOKING, RICE_DRESSING, ROLLS } from './data/rolls';
 import { translations } from './i18n/translations';
 import Header from './components/Header';
 import BurgerDrawer from './components/BurgerDrawer';
@@ -43,11 +43,23 @@ export default function App() {
     [activeCategory]
   );
 
+  const categoryRolls = useMemo(
+    () => ROLLS.filter((roll) => roll.category === activeCategory),
+    [activeCategory]
+  );
+
+  const availableTags = useMemo(() => {
+    const present = new Set();
+    categoryRolls.forEach((roll) => {
+      (roll.tags || []).forEach((tag) => present.add(tag));
+    });
+    return TAG_FILTERS.filter((tag) => tag === 'all' || present.has(tag));
+  }, [categoryRolls]);
+
   const visibleRolls = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return ROLLS.filter((roll) => {
-      if (roll.category !== activeCategory) return false;
+    return categoryRolls.filter((roll) => {
       if (activeTag !== 'all' && !(roll.tags || []).includes(activeTag)) {
         return false;
       }
@@ -67,7 +79,7 @@ export default function App() {
 
       return matchName || matchDesc || matchIngredient;
     });
-  }, [activeCategory, activeTag, searchQuery]);
+  }, [categoryRolls, activeTag, searchQuery]);
 
   const handleSelectCategory = (categoryId) => {
     setActiveCategory(categoryId);
@@ -92,6 +104,7 @@ export default function App() {
         activeCategory={activeCategory}
         onSelectCategory={handleSelectCategory}
         onOpenRiceDressing={() => setSelectedRoll(RICE_DRESSING)}
+        onOpenRiceCooking={() => setSelectedRoll(RICE_COOKING)}
         lang={lang}
         t={t}
       />
@@ -151,7 +164,7 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
-                {TAG_FILTERS.map((tagKey) => {
+                {availableTags.map((tagKey) => {
                   const isActive = activeTag === tagKey;
                   return (
                     <button
@@ -170,31 +183,6 @@ export default function App() {
                 })}
               </div>
             </div>
-
-            {/* Compact Rice Dressing Essential Strip */}
-            <button
-              type="button"
-              onClick={() => setSelectedRoll(RICE_DRESSING)}
-              className="group mb-8 flex w-full items-center justify-between gap-4 rounded-lg border border-white/[0.08] bg-[#161619] px-4 py-3.5 text-left transition-colors hover:border-[#C86D51]/45"
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#C86D51]/30 bg-[#C86D51]/10 text-[#C86D51]">
-                  <Droplets className="h-4 w-4" />
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#C86D51]">
-                    {t.essentialsLabel}
-                  </p>
-                  <p className="text-sm font-medium text-[#EAEAE6]">
-                    {RICE_DRESSING.name[lang]}
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-[#9A9AA0] transition-colors group-hover:text-[#EAEAE6]">
-                <span className="hidden sm:inline">{t.riceDressingCta}</span>
-                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </button>
 
             {/* Rolls Grid */}
             {visibleRolls.length > 0 ? (
