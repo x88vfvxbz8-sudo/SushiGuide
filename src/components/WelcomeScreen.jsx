@@ -64,9 +64,9 @@ export default function WelcomeScreen({ isVisible, onEnter, lang, onLangChange, 
             className="flex max-w-md flex-col items-center"
           >
             <img
-              src="/logo.jpg"
+              src="/logo.png"
               alt={t.brand}
-              className="h-44 w-44 rounded-xl object-contain sm:h-52 sm:w-52"
+              className="h-36 w-36 object-contain sm:h-44 sm:w-44"
             />
 
             <h1 className="font-editorial mt-4 text-3xl tracking-tight text-[#EAEAE6] sm:text-4xl">

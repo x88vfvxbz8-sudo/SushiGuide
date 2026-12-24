@@ -52,12 +52,17 @@ export default function Header({
           </div>
         </div>
 
-        {/* Brand logo (contains SushiGuide wordmark, no duplicate text) */}
-        <img
-          src="/logo.jpg"
-          alt={t.brand}
-          className="h-11 w-auto shrink-0 rounded object-contain"
-        />
+        {/* Brand logo + SushiGuide wordmark */}
+        <div className="flex shrink-0 items-center gap-2.5">
+          <img
+            src="/logo.png"
+            alt=""
+            className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
+          />
+          <span className="font-editorial text-2xl leading-none tracking-tight text-[#EAEAE6] sm:text-[26px]">
+            {t.brand}
+          </span>
+        </div>
       </div>
     </header>
   );
