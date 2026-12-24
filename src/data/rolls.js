@@ -551,7 +551,7 @@ export const ROLLS = [
     prepTime: 35,
     difficulty: 'hard',
     basePortions: 1,
-    image: IMG.fried1,
+    image: `${import.meta.env.BASE_URL}images/fried-tempura-shrimp.jpg`,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -590,7 +590,7 @@ export const ROLLS = [
     prepTime: 30,
     difficulty: 'medium',
     basePortions: 1,
-    image: IMG.fried2,
+    image: `${import.meta.env.BASE_URL}images/fried-salmon-panko.jpg`,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 125, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -626,7 +626,7 @@ export const ROLLS = [
     prepTime: 35,
     difficulty: 'hard',
     basePortions: 1,
-    image: IMG.fried1,
+    image: `${import.meta.env.BASE_URL}images/fried-eel-tempura.jpg`,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -660,7 +660,7 @@ export const ROLLS = [
     prepTime: 30,
     difficulty: 'medium',
     basePortions: 1,
-    image: IMG.fried2,
+    image: `${import.meta.env.BASE_URL}images/fried-spicy-crab.jpg`,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 125, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -693,7 +693,7 @@ export const ROLLS = [
     prepTime: 30,
     difficulty: 'easy',
     basePortions: 1,
-    image: IMG.fried1,
+    image: `${import.meta.env.BASE_URL}images/fried-chicken-crunch.jpg`,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
