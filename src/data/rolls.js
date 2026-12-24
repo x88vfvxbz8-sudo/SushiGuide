@@ -3,16 +3,16 @@ export const CATEGORIES = [
     id: 'philadelphia',
     name: { eng: 'Philadelphia', ua: 'Філадельфія' },
     subtitle: {
-      eng: 'Silky salmon draped over cream cheese and crisp cucumber.',
-      ua: 'Ніжний лосось поверх крем-сиру та хрусткого огірка.',
+      eng: 'Silky salmon, eel, shrimp, and tuna draped over velvety cream cheese.',
+      ua: 'Ніжний лосось, вугор, креветка та тунець поверх крем-сиру.',
     },
   },
   {
     id: 'baked',
     name: { eng: 'Baked', ua: 'Запечені' },
     subtitle: {
-      eng: 'Warm oven-finished rolls topped with savory umami sauces.',
-      ua: 'Теплі запечені роли під пікантними умамі-соусами.',
+      eng: 'Warm oven-finished rolls topped with savory cheese and spicy sauces.',
+      ua: 'Теплі запечені роли під румʼяними сирними та пікантними соусами.',
     },
   },
   {
@@ -27,7 +27,7 @@ export const CATEGORIES = [
     id: 'california',
     name: { eng: 'California', ua: 'Каліфорнія' },
     subtitle: {
-      eng: 'Inside-out uramaki finished with sesame or bright tobiko.',
+      eng: 'Inside-out uramaki finished with toasted sesame or bright tobiko.',
       ua: 'Урамакі навиворіт із кунжутом або хрусткою ікрою тобіко.',
     },
   },
@@ -35,7 +35,7 @@ export const CATEGORIES = [
     id: 'futomaki',
     name: { eng: 'Futomaki', ua: 'Футомакі' },
     subtitle: {
-      eng: 'Generous thick-cut rolls packed with layered textures.',
+      eng: 'Generous thick-cut rolls packed with layered textures and balance.',
       ua: 'Щільні товсті роли з багатошаровим поєднанням текстур.',
     },
   },
@@ -49,22 +49,72 @@ export const CATEGORIES = [
   },
 ];
 
+export const RICE_DRESSING = {
+  id: 'rice-dressing-base',
+  isEssential: true,
+  portionMode: 'batch',
+  name: {
+    eng: 'Classic Sushi Rice Dressing',
+    ua: 'Класична заправка для рису',
+  },
+  description: {
+    eng: 'Balanced rice vinegar, sugar, and salt emulsion calibrated per 1 kg of warm cooked sushi rice (Katana ratio).',
+    ua: 'Збалансована заправка з рисового оцту, цукру та солі у пропорції на 1 кг готового теплого рису (за рецептом Katana).',
+  },
+  prepTime: 10,
+  difficulty: 'easy',
+  basePortions: 1,
+  image:
+    'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+  ingredients: [
+    { id: 'vinegar', name: { eng: 'Rice vinegar', ua: 'Рисовий оцет' }, amount: 100, unit: { eng: 'ml', ua: 'мл' } },
+    { id: 'sugar', name: { eng: 'White sugar', ua: 'Цукор' }, amount: 70, unit: { eng: 'g', ua: 'г' } },
+    { id: 'salt', name: { eng: 'Fine salt', ua: 'Сіль' }, amount: 12, unit: { eng: 'g', ua: 'г' } },
+  ],
+  steps: {
+    eng: [
+      'Combine rice vinegar, sugar, and salt in a small saucepan.',
+      'Place over low heat and stir continuously until the sugar and salt dissolve completely.',
+      'Do not let the mixture boil — overheating evaporates the vinegar aroma.',
+      'Remove from heat and let the dressing cool to room temperature.',
+      'Drizzle evenly over freshly cooked, still-warm sushi rice and fold gently with a wooden paddle using slicing motions.',
+    ],
+    ua: [
+      'Змішайте рисовий оцет, цукор і сіль у невеликому сотейнику.',
+      'Поставте на повільний вогонь та постійно помішуйте, доки кристали цукру та солі повністю не розчиняться.',
+      'Важливо: не доводьте суміш до кипіння, щоб не випарувався аромат оцту.',
+      'Зніміть сотейник із вогню й охолодіть заправку до кімнатної температури.',
+      'Рівномірно полийте ще теплий щойно зварений рис та обережно перемішайте деревʼяною лопаткою ріжучими рухами, не пошкоджуючи зерна.',
+    ],
+  },
+};
+
+const IMG = {
+  phil1: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+  phil2: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=800&q=80',
+  phil3: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80',
+  baked1: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=80',
+  baked2: 'https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=800&q=80',
+  fried1: 'https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=800&q=80',
+  fried2: 'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=800&q=80',
+  cal1: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&q=80',
+};
+
 export const ROLLS = [
-  // PHILADELPHIA
+  // ======================== PHILADELPHIA (6) ========================
   {
     id: 'philadelphia-classic',
     category: 'philadelphia',
-    name: { eng: 'Classic Philadelphia', ua: 'Класична Філадельфія' },
+    tags: ['salmon'],
+    name: { eng: 'Classic Philadelphia', ua: 'Філадельфія класична' },
     description: {
-      eng: 'Chilled Atlantic salmon wrapped around velvety cream cheese and cucumber.',
-      ua: 'Охолоджений атлантичний лосось навколо ніжного крем-сиру та свіжого огірка.',
+      eng: 'Chilled Atlantic salmon draped over velvety cream cheese and crisp cucumber.',
+      ua: 'Охолоджений атлантичний лосось поверх ніжного крем-сиру та свіжого огірка.',
     },
     prepTime: 25,
     difficulty: 'medium',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+    image: IMG.phil1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -74,39 +124,34 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Place half a nori sheet rough-side up on a plastic-wrapped bamboo mat.',
-        'Spread seasoned sushi rice evenly across the nori, leaving a slight overhang on the far edge.',
-        'Flip the sheet carefully so the rice faces down against the mat.',
-        'Pipe a clean line of cream cheese and arrange julienned cucumber strips beside it.',
-        'Roll tightly into a uniform cylinder using the bamboo mat.',
-        'Lay thin, even slices of chilled salmon over the top and press gently through the mat.',
-        'Slice into 8 clean pieces with a dampened sharp knife.',
+        'Place half a nori sheet rough-side up on a wrapped bamboo mat and spread rice evenly.',
+        'Flip carefully so rice faces down.',
+        'Add cream cheese and julienned cucumber along the center line.',
+        'Roll tightly into a uniform cylinder.',
+        'Lay thin salmon slices over the top, press gently with the mat, and cut into 8 pieces.',
       ],
       ua: [
-        'Покладіть половину листа норі шорсткою стороною догори на килимок, обгорнутий плівкою.',
-        'Рівномірно розподіліть рис по поверхні норі, злегка виступаючи за дальній край.',
+        'Покладіть половину листа норі шорсткою стороною догори й рівномірно розподіліть рис.',
         'Акуратно переверніть лист рисом донизу.',
-        'Викладіть рівну смужку крем-сиру та додайте тонкі брусочки огірка.',
+        'Викладіть крем-сир і тонкі брусочки огірка вздовж центру.',
         'Щільно скрутіть рол за допомогою бамбукового килимка.',
-        'Накрийте верх рола тонкими слайсами охолодженого лосося та злегка притисніть килимком.',
-        'Наріжте на 8 рівних шматочків вологим гострим ножем.',
+        'Накрийте верх тонкими слайсами лосося, злегка притисніть килимком і наріжте на 8 частин.',
       ],
     },
   },
   {
     id: 'philadelphia-avocado',
     category: 'philadelphia',
+    tags: ['salmon'],
     name: { eng: 'Philadelphia Avocado', ua: 'Філадельфія з авокадо' },
     description: {
       eng: 'Rich salmon and cream cheese balanced with buttery ripe avocado.',
-      ua: 'Насичений лосось і крем-сир, збалансовані маслянистим стиглим авокадо.',
+      ua: 'Ніжний лосось і крем-сир у поєднанні з маслянистим стиглим авокадо.',
     },
     prepTime: 25,
     difficulty: 'medium',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=800&q=80',
+    image: IMG.phil2,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -116,66 +161,167 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Spread sushi rice evenly onto the rough side of the half nori sheet.',
-        'Flip the sheet so the rice rests on the wrapped bamboo mat.',
-        'Place cream cheese and sliced ripe avocado along the center line.',
-        'Roll tightly into a firm rectangular-round shape.',
-        'Drape thin salmon slices across the top and shape gently with the mat.',
-        'Cut into 8 pieces, wiping the knife blade clean between cuts.',
+        'Spread sushi rice onto the half nori sheet and flip onto the wrapped mat.',
+        'Place cream cheese and sliced ripe avocado in the center.',
+        'Roll tightly into a smooth shape.',
+        'Drape salmon slices across the top and slice into 8 pieces.',
       ],
       ua: [
-        'Рівномірно розподіліть рис по шорсткій стороні половини листа норі.',
-        'Переверніть лист так, щоб рис опинився на плівці килимка.',
-        'Викладіть крем-сир і тонкі скибочки стиглого авокадо вздовж центру.',
+        'Розподіліть рис по половині листа норі та переверніть на килимок.',
+        'Викладіть крем-сир і скибочки стиглого авокадо в центр.',
         'Щільно скрутіть рол у рівну форму.',
-        'Викладіть слайси лосося зверху та злегка обіжміть килимком.',
-        'Наріжте на 8 частин, протираючи лезо ножа після кожного розрізу.',
+        'Викладіть слайси лосося зверху та наріжте на 8 шматочків.',
+      ],
+    },
+  },
+  {
+    id: 'philadelphia-eel',
+    category: 'philadelphia',
+    tags: ['eel'],
+    name: { eng: 'Philadelphia with Eel', ua: 'Філадельфія з вугром' },
+    description: {
+      eng: 'Caramelized unagi eel, cream cheese, cucumber, unagi glaze, and toasted sesame.',
+      ua: 'Карамелізований вугор, крем-сир, огірок, соус унагі та обсмажений кунжут.',
+    },
+    prepTime: 25,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.baked2,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'unagi', name: { eng: 'Roasted eel (unagi)', ua: 'Копчений вугор (унагі)' }, amount: 65, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cream-cheese', name: { eng: 'Cream cheese', ua: 'Крем-сир' }, amount: 40, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+      { id: 'unagi-sauce', name: { eng: 'Unagi glaze', ua: 'Соус унагі' }, amount: 15, unit: { eng: 'ml', ua: 'мл' } },
+      { id: 'sesame', name: { eng: 'Toasted sesame', ua: 'Кунжут' }, amount: 5, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Coat half a nori sheet with rice and flip onto the mat.',
+        'Fill with cream cheese and cucumber, then roll tightly.',
+        'Top with sliced unagi eel and press gently.',
+        'Drizzle with unagi glaze, scatter toasted sesame, and cut into 8 pieces.',
+      ],
+      ua: [
+        'Покрийте половину листа норі рисом та переверніть на килимок.',
+        'Викладіть крем-сир і огірок, щільно скрутіть рол.',
+        'Накрийте верх слайсами вугра та злегка обіжміть.',
+        'Полийте соусом унагі, посипте кунжутом і наріжте на 8 частин.',
+      ],
+    },
+  },
+  {
+    id: 'philadelphia-shrimp',
+    category: 'philadelphia',
+    tags: ['shrimp'],
+    name: { eng: 'Philadelphia with Shrimp', ua: 'Філадельфія з креветкою' },
+    description: {
+      eng: 'Tender tiger shrimp, cream cheese, avocado, and bright tobiko notes.',
+      ua: 'Ніжна тигрова креветка, крем-сир, авокадо та акценти ікри тобіко.',
+    },
+    prepTime: 25,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.phil3,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'shrimp', name: { eng: 'Tiger shrimp', ua: 'Тигрова креветка' }, amount: 65, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cream-cheese', name: { eng: 'Cream cheese', ua: 'Крем-сир' }, amount: 40, unit: { eng: 'g', ua: 'г' } },
+      { id: 'avocado', name: { eng: 'Ripe avocado', ua: 'Стигле авокадо' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Spread seasoned rice onto half a nori sheet and flip.',
+        'Add cream cheese, avocado, and half the shrimp inside.',
+        'Roll tightly, drape the remaining butterflied shrimp on top.',
+        'Slice into 8 uniform pieces.',
+      ],
+      ua: [
+        'Розподіліть рис по половині листа норі та переверніть.',
+        'Викладіть усередину крем-сир, авокадо й частину креветки.',
+        'Щільно скрутіть, прикрасьте верх половинками креветки.',
+        'Наріжте на 8 рівних шматочків.',
+      ],
+    },
+  },
+  {
+    id: 'philadelphia-de-luxe',
+    category: 'philadelphia',
+    tags: ['salmon', 'eel'],
+    name: { eng: 'Philadelphia De Luxe', ua: 'Філадельфія Де Люкс' },
+    description: {
+      eng: 'Double salmon & eel crown over cream cheese, avocado, and crisp cucumber.',
+      ua: 'Подвійна шапка з лосося та вугра поверх крем-сиру, авокадо та огірка.',
+    },
+    prepTime: 30,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.baked1,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 135, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'salmon', name: { eng: 'Fresh salmon', ua: 'Свіжий лосось' }, amount: 45, unit: { eng: 'g', ua: 'г' } },
+      { id: 'unagi', name: { eng: 'Roasted eel', ua: 'Копчений вугор' }, amount: 40, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cream-cheese', name: { eng: 'Cream cheese', ua: 'Крем-сир' }, amount: 45, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 25, unit: { eng: 'g', ua: 'г' } },
+      { id: 'unagi-sauce', name: { eng: 'Unagi glaze', ua: 'Соус унагі' }, amount: 10, unit: { eng: 'ml', ua: 'мл' } },
+    ],
+    steps: {
+      eng: [
+        'Prepare an inside-out base with cream cheese and cucumber.',
+        'Alternate thin slices of salmon and unagi across the top.',
+        'Press gently with the bamboo mat to seal the fish.',
+        'Finish with a thin ribbon of unagi glaze and slice into 8 pieces.',
+      ],
+      ua: [
+        'Сформуйте основу урамакі з крем-сиром та огірком.',
+        'Чергуючи, викладіть зверху тонкі слайси лосося та вугра.',
+        'Злегка притисніть килимком, щоб риба зафіксувалася.',
+        'Полийте тонкою смужкою соусу унагі та наріжте на 8 частин.',
       ],
     },
   },
   {
     id: 'philadelphia-smoked',
     category: 'philadelphia',
+    tags: ['salmon'],
     name: { eng: 'Smoked Salmon Phil', ua: 'Копчена Філадельфія' },
     description: {
       eng: 'Subtle wood-smoked salmon paired with scallions and cream cheese.',
-      ua: 'Делікатний лосось холодного копчення з зеленою цибулею та крем-сиром.',
+      ua: 'Делікатний лосось холодного копчення із зеленою цибулею та крем-сиром.',
     },
     prepTime: 20,
     difficulty: 'easy',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80',
+    image: IMG.phil1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 125, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
       { id: 'smoked-salmon', name: { eng: 'Cold-smoked salmon', ua: 'Лосось холодного копчення' }, amount: 65, unit: { eng: 'g', ua: 'г' } },
       { id: 'cream-cheese', name: { eng: 'Cream cheese', ua: 'Крем-сир' }, amount: 40, unit: { eng: 'g', ua: 'г' } },
-      { id: 'scallion', name: { eng: 'Scallion stems', ua: 'Стебла зеленої цибулі' }, amount: 10, unit: { eng: 'g', ua: 'г' } },
+      { id: 'scallion', name: { eng: 'Scallion stems', ua: 'Зелена цибуля' }, amount: 10, unit: { eng: 'g', ua: 'г' } },
     ],
     steps: {
       eng: [
         'Coat half a nori sheet with seasoned rice and flip onto the mat.',
-        'Add cream cheese and finely trimmed scallion stems in the center.',
-        'Roll snugly and press into a clean shape.',
-        'Layer cold-smoked salmon over the top and trim edges neatly.',
-        'Slice into 8 bite-sized pieces and serve chilled.',
+        'Add cream cheese and trimmed scallion stems in the center.',
+        'Roll snugly, top with cold-smoked salmon, and cut into 8 pieces.',
       ],
       ua: [
         'Покрийте половину листа норі рисом та переверніть на килимок.',
-        'Додайте крем-сир і тонко нарізану зелену цибулю в центр.',
-        'Щільно скрутіть рол та надайте йому охайної форми.',
-        'Накрийте верх слайсами копченого лосося й підрівняйте краї.',
-        'Наріжте на 8 рівних шматочків та подавайте охолодженим.',
+        'Додайте крем-сир і зелену цибулю в центр.',
+        'Щільно скрутіть, накрийте копченим лососем і наріжте на 8 частин.',
       ],
     },
   },
 
-  // BAKED
+  // ======================== BAKED (5) ========================
   {
     id: 'baked-salmon-cheese',
     category: 'baked',
+    tags: ['salmon'],
     name: { eng: 'Baked Salmon & Cheese', ua: 'Запечений з лососем' },
     description: {
       eng: 'Warm roll crowned with a bubbling parmesan-mayo and tobiko cap.',
@@ -184,9 +330,7 @@ export const ROLLS = [
     prepTime: 30,
     difficulty: 'medium',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=80',
+    image: IMG.baked1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -198,37 +342,32 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Assemble an inside-out roll filled with diced salmon and cream cheese.',
-        'Slice the roll into 8 pieces and arrange upright on a parchment-lined tray.',
-        'Mix Japanese mayo, grated parmesan, and tobiko until thick and glossy.',
-        'Spoon a generous dome of the sauce onto each piece.',
-        'Bake under a hot broiler at 220°C for 5–7 minutes until lightly golden.',
-        'Serve immediately while warm.',
+        'Assemble an inside-out roll with diced salmon and cream cheese.',
+        'Slice into 8 pieces and stand upright on a parchment-lined tray.',
+        'Mix mayo, grated parmesan, and tobiko until glossy.',
+        'Spoon onto each piece and broil at 220°C for 5–7 minutes until golden.',
       ],
       ua: [
-        'Сформуйте рол навиворіт із кубиками лосося та крем-сиром усередині.',
-        'Наріжте рол на 8 шматочків і поставте вертикально на деко з пергаментом.',
-        'Змішайте японський майонез, тертий пармезан і тобіко до густої консистенції.',
-        'Викладіть щедру шапочку соусу на кожен шматочок.',
-        'Запікайте при 220°C протягом 5–7 хвилин до легкої золотистої скоринки.',
-        'Подавайте одразу гарячими.',
+        'Сформуйте рол навиворіт із лососем та крем-сиром усередині.',
+        'Наріжте на 8 частин і поставте вертикально на деко з пергаментом.',
+        'Змішайте майонез, пармезан і тобіко до однорідності.',
+        'Викладіть шапочку на кожен шматочок і запікайте при 220°C 5–7 хвилин.',
       ],
     },
   },
   {
     id: 'baked-unagi-spicy',
     category: 'baked',
+    tags: ['eel', 'spicy', 'no-cheese'],
     name: { eng: 'Baked Spicy Unagi', ua: 'Запечений гострий вугор' },
     description: {
-      eng: 'Caramelized eel and cucumber beneath a warm, lightly spiced miso glaze.',
-      ua: 'Карамелізований вугор та огірок під теплою пікантною місо-глазурʼю.',
+      eng: 'Caramelized eel and cucumber beneath a warm, lightly spiced glaze.',
+      ua: 'Карамелізований вугор та огірок під теплою гострою шапочкою спайсі.',
     },
     prepTime: 30,
     difficulty: 'medium',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=800&q=80',
+    image: IMG.baked2,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -239,37 +378,134 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Roll seasoned rice, nori, sliced unagi, and cucumber into a tight cylinder.',
-        'Cut into 8 even pieces and place on a baking tray.',
+        'Roll rice, nori, unagi, and cucumber into a tight cylinder and slice into 8.',
         'Top each piece with spicy mayo.',
-        'Bake at 220°C for 6 minutes until bubbling and fragrant.',
-        'Finish with a thin drizzle of unagi glaze before serving.',
+        'Bake at 220°C for 6 minutes until bubbling.',
+        'Finish with a drizzle of unagi glaze.',
       ],
       ua: [
-        'Скрутіть щільний рол із рису, норі, шматочків вугра та огірка.',
-        'Наріжте на 8 рівних шматочків і викладіть на деко.',
-        'Нанесіть зверху соус спайсі на кожну порцію.',
-        'Запікайте при 220°C 6 хвилин до румʼяності та аромату.',
+        'Скрутіть щільний рол із рису, норі, вугра та огірка, наріжте на 8 частин.',
+        'Нанесіть зверху соус спайсі.',
+        'Запікайте при 220°C 6 хвилин до румʼяності.',
         'Полийте тонкою цівкою соусу унагі перед подачею.',
       ],
     },
   },
+  {
+    id: 'baked-shrimp-cheese',
+    category: 'baked',
+    tags: ['shrimp'],
+    name: { eng: 'Baked Shrimp Cream', ua: 'Запечений з креветкою' },
+    description: {
+      eng: 'Sweet tiger shrimp, avocado, and cream cheese baked under a savory cheese dome.',
+      ua: 'Соковита тигрова креветка, авокадо та крем-сир під запеченою сирною шапкою.',
+    },
+    prepTime: 30,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.baked1,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'shrimp', name: { eng: 'Tiger shrimp', ua: 'Тигрова креветка' }, amount: 60, unit: { eng: 'g', ua: 'г' } },
+      { id: 'avocado', name: { eng: 'Ripe avocado', ua: 'Стигле авокадо' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cheese-cap', name: { eng: 'Hard cheese & mayo mix', ua: 'Сирна шапочка з майонезом' }, amount: 45, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Assemble a firm uramaki with shrimp and avocado.',
+        'Cut into 8 pieces and arrange on a tray.',
+        'Top with cheese-mayo mix and bake at 220°C for 5–6 minutes.',
+      ],
+      ua: [
+        'Скрутіть щільний рол із креветкою та авокадо.',
+        'Наріжте на 8 шматочків та викладіть на деко.',
+        'Додайте сирну шапочку й запікайте при 220°C 5–6 хвилин.',
+      ],
+    },
+  },
+  {
+    id: 'baked-chicken-teriyaki',
+    category: 'baked',
+    tags: ['no-cheese'],
+    name: { eng: 'Baked Teriyaki Chicken', ua: 'Запечений з куркою теріякі' },
+    description: {
+      eng: 'Tender teriyaki-glazed chicken and crisp cucumber under a golden mayo cap.',
+      ua: 'Ніжна курка теріякі та хрусткий огірок під золотистою шапочкою.',
+    },
+    prepTime: 30,
+    difficulty: 'easy',
+    basePortions: 1,
+    image: IMG.baked2,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'chicken', name: { eng: 'Teriyaki chicken', ua: 'Курка теріякі' }, amount: 60, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+      { id: 'mayo', name: { eng: 'Japanese mayo', ua: 'Японський майонез' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+      { id: 'unagi-sauce', name: { eng: 'Unagi glaze', ua: 'Соус унагі' }, amount: 12, unit: { eng: 'ml', ua: 'мл' } },
+    ],
+    steps: {
+      eng: [
+        'Roll seasoned rice, nori, teriyaki chicken, and cucumber tightly.',
+        'Slice into 8 pieces and top with Japanese mayo.',
+        'Bake at 220°C for 5–6 minutes and drizzle with unagi glaze.',
+      ],
+      ua: [
+        'Щільно скрутіть рис, норі, курку теріякі та огірок.',
+        'Наріжте на 8 частин і покрийте японським майонезом.',
+        'Запікайте при 220°C 5–6 хвилин і полийте соусом унагі.',
+      ],
+    },
+  },
+  {
+    id: 'baked-tuna-spicy',
+    category: 'baked',
+    tags: ['spicy', 'no-cheese'],
+    name: { eng: 'Baked Spicy Tuna', ua: 'Запечений гострий тунець' },
+    description: {
+      eng: 'Finely diced tuna with scallions baked under a crisp chili-mayo topping.',
+      ua: 'Ніжний тунець із зеленою цибулею під пікантною запеченою шапкою чилі.',
+    },
+    prepTime: 28,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.baked1,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'tuna', name: { eng: 'Fresh tuna', ua: 'Свіжий тунець' }, amount: 55, unit: { eng: 'g', ua: 'г' } },
+      { id: 'spicy-mayo', name: { eng: 'Spicy chili mayo', ua: 'Гострий соус чилі-майонез' }, amount: 35, unit: { eng: 'g', ua: 'г' } },
+      { id: 'scallion', name: { eng: 'Scallions', ua: 'Зелена цибуля' }, amount: 10, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Assemble the roll with tuna and cucumber inside, cut into 8.',
+        'Mix spicy mayo with chopped scallions and mound on top.',
+        'Bake at 220°C for 5–6 minutes until warm and lightly browned.',
+      ],
+      ua: [
+        'Сформуйте рол із тунцем усередині та наріжте на 8 частин.',
+        'Змішайте соус спайсі із зеленою цибулею й викладіть зверху.',
+        'Запікайте при 220°C 5–6 хвилин до легкої румʼяності.',
+      ],
+    },
+  },
 
-  // FRIED
+  // ======================== FRIED (5) ========================
   {
     id: 'fried-tempura-shrimp',
     category: 'fried',
-    name: { eng: 'Crispy Tempura Roll', ua: 'Смажений темпура-рол' },
+    tags: ['shrimp'],
+    name: { eng: 'Crispy Tempura Shrimp', ua: 'Темпура з креветкою' },
     description: {
-      eng: 'Whole roll dipped in airy tempura batter and crisp panko crumbs.',
+      eng: 'Whole roll dipped in airy tempura batter and crisp panko breadcrumbs.',
       ua: 'Цілий рол у повітряному клярі темпура та хрусткій паніровці панко.',
     },
     prepTime: 35,
     difficulty: 'hard',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=800&q=80',
+    image: IMG.fried1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -281,19 +517,17 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Place the whole nori sheet rough-side up and spread rice, leaving a 2 cm border.',
-        'Fill with shrimp and cream cheese, then roll tightly so the seam seals cleanly.',
-        'Whisk tempura flour and ice-cold water into a light batter.',
-        'Dip the whole uncut roll in batter, then coat evenly in panko breadcrumbs.',
-        'Deep-fry at 180°C for 90 seconds until deeply golden and crisp.',
-        'Rest for 1 minute on a wire rack, then slice cleanly into 8 pieces.',
+        'Roll shrimp and cream cheese in a whole nori sheet with rice.',
+        'Whisk tempura flour with ice-cold water into a light batter.',
+        'Dip the whole uncut roll in batter, then coat evenly in panko.',
+        'Deep-fry at 180°C for 90 seconds until golden and crisp.',
+        'Rest 1 minute on a rack, then slice cleanly into 8 pieces.',
       ],
       ua: [
-        'Покладіть цілий лист норі шорсткою стороною догори та розподіліть рис із відступом 2 см.',
-        'Викладіть креветки й крем-сир, щільно скрутіть рол до повного запечатування краю.',
-        'Змішайте борошно темпура з крижаною водою до стану рідкого кляру.',
-        'Занурте цілий рол у кляр, потім ретельно обваляйте в сухарях панко.',
-        'Обсмажуйте у фритюрі при 180°C протягом 90 секунд до золотистої скоринки.',
+        'Скрутіть креветки та крем-сир у цілий лист норі з рисом.',
+        'Змішайте борошно темпура з крижаною водою до стану кляру.',
+        'Занурте цілий рол у кляр, потім обваляйте в сухарях панко.',
+        'Обсмажуйте при 180°C протягом 90 секунд до золотистої скоринки.',
         'Дайте стекти олії 1 хвилину на решітці, потім наріжте на 8 частин.',
       ],
     },
@@ -301,6 +535,7 @@ export const ROLLS = [
   {
     id: 'fried-salmon-panko',
     category: 'fried',
+    tags: ['salmon', 'no-cheese'],
     name: { eng: 'Panko Salmon Crunch', ua: 'Лосось у панко' },
     description: {
       eng: 'Savory salmon and avocado encased in a shattering golden crust.',
@@ -309,9 +544,7 @@ export const ROLLS = [
     prepTime: 30,
     difficulty: 'medium',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=800&q=80',
+    image: IMG.fried2,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 125, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -322,27 +555,126 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Assemble a firm nori-out roll with salmon and ripe avocado.',
-        'Brush or dip the roll in beaten egg.',
-        'Press panko firmly around the entire surface.',
+        'Assemble a firm nori-out roll with salmon and avocado.',
+        'Brush with beaten egg and press panko around the surface.',
         'Fry at 180°C for 60–80 seconds until crisp.',
-        'Slice into 8 pieces with a serrated or sharp wet blade.',
+        'Slice into 8 pieces with a sharp wet knife.',
       ],
       ua: [
-        'Скрутіть щільний рол норі назовні з лососем та стиглим авокадо.',
-        'Змастіть або занурте рол у збите яйце.',
-        'Обваляйте всю поверхню в сухарях панко, злегка притискаючи.',
-        'Обсмажте при 180°C протягом 60–80 секунд до хрусткості.',
-        'Наріжте на 8 рівних шматочків гострим ножем.',
+        'Скрутіть щільний рол норі назовні з лососем та авокадо.',
+        'Змастіть збитим яйцем і обваляйте в сухарях панко.',
+        'Обсмажте при 180°C 60–80 секунд до хрусткості.',
+        'Наріжте на 8 частин гострим вологим ножем.',
+      ],
+    },
+  },
+  {
+    id: 'fried-eel-tempura',
+    category: 'fried',
+    tags: ['eel'],
+    name: { eng: 'Tempura Unagi Roll', ua: 'Смажений рол з вугром' },
+    description: {
+      eng: 'Rich roasted eel and cream cheese sealed in crisp panko, finished with unagi glaze.',
+      ua: 'Насичений вугор і крем-сир у хрусткому панко із соусом унагі.',
+    },
+    prepTime: 35,
+    difficulty: 'hard',
+    basePortions: 1,
+    image: IMG.fried1,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'unagi', name: { eng: 'Roasted eel', ua: 'Копчений вугор' }, amount: 60, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cream-cheese', name: { eng: 'Cream cheese', ua: 'Крем-сир' }, amount: 35, unit: { eng: 'g', ua: 'г' } },
+      { id: 'panko', name: { eng: 'Panko breadcrumbs', ua: 'Сухарі панко' }, amount: 50, unit: { eng: 'g', ua: 'г' } },
+      { id: 'unagi-sauce', name: { eng: 'Unagi glaze', ua: 'Соус унагі' }, amount: 15, unit: { eng: 'ml', ua: 'мл' } },
+    ],
+    steps: {
+      eng: [
+        'Roll unagi and cream cheese tightly in nori and rice.',
+        'Coat in tempura batter and panko breadcrumbs.',
+        'Fry at 180°C for 80–90 seconds, slice into 8, and drizzle with unagi glaze.',
+      ],
+      ua: [
+        'Щільно скрутіть вугор і крем-сир у норі з рисом.',
+        'Занурте у кляр темпура й обваляйте в панко.',
+        'Обсмажте при 180°C 80–90 секунд, наріжте на 8 частин і полийте соусом унагі.',
+      ],
+    },
+  },
+  {
+    id: 'fried-spicy-crab',
+    category: 'fried',
+    tags: ['spicy', 'no-cheese'],
+    name: { eng: 'Crispy Spicy Crab', ua: 'Хрусткий гострий краб' },
+    description: {
+      eng: 'Snow crab tossed with spicy mayo inside a warm golden tempura shell.',
+      ua: 'Сніжний краб із соусом спайсі всередині теплої хрусткої темпури.',
+    },
+    prepTime: 30,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.fried2,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 125, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'crab', name: { eng: 'Snow crab mix', ua: 'Сніжний краб' }, amount: 60, unit: { eng: 'g', ua: 'г' } },
+      { id: 'spicy-mayo', name: { eng: 'Spicy mayo', ua: 'Соус спайсі' }, amount: 25, unit: { eng: 'g', ua: 'г' } },
+      { id: 'panko', name: { eng: 'Panko breadcrumbs', ua: 'Сухарі панко' }, amount: 50, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Toss snow crab with spicy mayo and roll inside nori and rice.',
+        'Coat in batter and panko, then fry at 180°C until golden.',
+        'Rest briefly and slice into 8 warm pieces.',
+      ],
+      ua: [
+        'Змішайте краб із соусом спайсі та скрутіть у норі з рисом.',
+        'Обваляйте в клярі та панко, обсмажте при 180°C до золотистості.',
+        'Дайте трохи стекти олії та наріжте на 8 теплих шматочків.',
+      ],
+    },
+  },
+  {
+    id: 'fried-chicken-crunch',
+    category: 'fried',
+    tags: ['no-cheese'],
+    name: { eng: 'Fried Chicken Crunch', ua: 'Смажений з куркою' },
+    description: {
+      eng: 'Savory teriyaki chicken and cucumber wrapped in a crisp fried crust.',
+      ua: 'Соковита курка теріякі та огірок у хрусткій паніровці.',
+    },
+    prepTime: 30,
+    difficulty: 'easy',
+    basePortions: 1,
+    image: IMG.fried1,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'chicken', name: { eng: 'Teriyaki chicken', ua: 'Курка теріякі' }, amount: 65, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+      { id: 'panko', name: { eng: 'Panko breadcrumbs', ua: 'Сухарі панко' }, amount: 50, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Roll teriyaki chicken and cucumber snugly in nori and rice.',
+        'Bread with egg/batter and panko crumbs.',
+        'Fry at 180°C for 90 seconds and cut into 8 pieces.',
+      ],
+      ua: [
+        'Щільно скрутіть курку теріякі й огірок у норі з рисом.',
+        'Запаніруйте у клярі та сухарях панко.',
+        'Обсмажте при 180°C 90 секунд і наріжте на 8 частин.',
       ],
     },
   },
 
-  // CALIFORNIA
+  // ======================== CALIFORNIA (5) ========================
   {
     id: 'california-classic',
     category: 'california',
-    name: { eng: 'Classic Tobiko California', ua: 'Класична Каліфорнія тобіко' },
+    tags: ['no-cheese'],
+    name: { eng: 'Classic Tobiko California', ua: 'Каліфорнія класична' },
     description: {
       eng: 'Snow crab, crisp cucumber, and avocado rolled in bright tobiko roe.',
       ua: 'Сніжний краб, хрусткий огірок та авокадо в яскравій ікрі тобіко.',
@@ -350,38 +682,33 @@ export const ROLLS = [
     prepTime: 20,
     difficulty: 'easy',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&q=80',
+    image: IMG.cal1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
-      { id: 'crab', name: { eng: 'Snow crab mix', ua: 'Мʼясо сніжного краба' }, amount: 55, unit: { eng: 'g', ua: 'г' } },
+      { id: 'crab', name: { eng: 'Snow crab mix', ua: 'Сніжний краб' }, amount: 55, unit: { eng: 'g', ua: 'г' } },
       { id: 'avocado', name: { eng: 'Ripe avocado', ua: 'Стигле авокадо' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
       { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 25, unit: { eng: 'g', ua: 'г' } },
       { id: 'tobiko', name: { eng: 'Tobiko roe', ua: 'Ікра тобіко' }, amount: 20, unit: { eng: 'g', ua: 'г' } },
     ],
     steps: {
       eng: [
-        'Spread sushi rice evenly onto the half nori sheet.',
-        'Scatter tobiko roe across the rice and flip the sheet over.',
-        'Arrange crab mix, cucumber, and avocado neatly in a line.',
-        'Roll tightly with the bamboo mat into an even cylinder.',
-        'Slice into 8 clean pieces and serve with soy sauce.',
+        'Spread sushi rice onto the half nori sheet and scatter tobiko roe.',
+        'Flip over, arrange crab, cucumber, and avocado in a line.',
+        'Roll tightly with the bamboo mat and cut into 8 pieces.',
       ],
       ua: [
-        'Рівномірно розподіліть рис по половині листа норі.',
-        'Розсипте ікру тобіко поверх рису та переверніть лист.',
-        'Викладіть краба, огірок та авокадо рівною лінією.',
-        'Щільно скрутіть рол килимком у рівну форму.',
-        'Наріжте на 8 частин і подавайте з соєвим соусом.',
+        'Розподіліть рис по половині листа норі та посипте ікрою тобіко.',
+        'Переверніть, викладіть краба, огірок та авокадо.',
+        'Щільно скрутіть килимком і наріжте на 8 частин.',
       ],
     },
   },
   {
     id: 'california-sesame',
     category: 'california',
-    name: { eng: 'Toasted Sesame California', ua: 'Каліфорнія в кунжуті' },
+    tags: ['shrimp', 'no-cheese'],
+    name: { eng: 'Toasted Sesame Shrimp', ua: 'Каліфорнія з креветкою в кунжуті' },
     description: {
       eng: 'Subtle nutty aroma of toasted white and black sesame seeds.',
       ua: 'Тонкий горіховий аромат обсмаженого білого та чорного кунжуту.',
@@ -389,45 +716,38 @@ export const ROLLS = [
     prepTime: 20,
     difficulty: 'easy',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=800&q=80',
+    image: IMG.phil2,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
       { id: 'shrimp', name: { eng: 'Boiled shrimp', ua: 'Відварна креветка' }, amount: 55, unit: { eng: 'g', ua: 'г' } },
       { id: 'avocado', name: { eng: 'Ripe avocado', ua: 'Стигле авокадо' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
-      { id: 'sesame', name: { eng: 'Toasted sesame mix', ua: 'Суміш обсмаженого кунжуту' }, amount: 15, unit: { eng: 'g', ua: 'г' } },
+      { id: 'sesame', name: { eng: 'Toasted sesame mix', ua: 'Суміш кунжуту' }, amount: 15, unit: { eng: 'g', ua: 'г' } },
     ],
     steps: {
       eng: [
-        'Coat half a nori sheet with seasoned sushi rice.',
-        'Sprinkle toasted white and black sesame evenly over the rice.',
-        'Flip the sheet, add shrimp and avocado, and roll tightly.',
-        'Slice into 8 uniform pieces.',
+        'Coat half a nori sheet with rice and sprinkle toasted sesame evenly.',
+        'Flip, add shrimp and avocado, roll tightly, and cut into 8 pieces.',
       ],
       ua: [
-        'Рівномірно нанесіть рис на половину листа норі.',
-        'Посипте поверхню сумішшю білого та чорного кунжуту.',
-        'Переверніть лист, викладіть креветку й авокадо, щільно скрутіть.',
-        'Наріжте на 8 рівних шматочків.',
+        'Нанесіть рис на половину листа норі й посипте кунжутом.',
+        'Переверніть, додайте креветку й авокадо, скрутіть і наріжте на 8 частин.',
       ],
     },
   },
   {
     id: 'california-salmon',
     category: 'california',
+    tags: ['salmon', 'no-cheese'],
     name: { eng: 'Salmon California', ua: 'Каліфорнія з лососем' },
     description: {
-      eng: 'Fresh salmon cubes paired with avocado and crisp Japanese mayo.',
-      ua: 'Кубики свіжого лосося в поєднанні з авокадо та ніжним соусом.',
+      eng: 'Fresh salmon cubes paired with avocado and crisp tobiko exterior.',
+      ua: 'Свіжий лосось у поєднанні з авокадо та хрусткою ікрою тобіко.',
     },
     prepTime: 20,
     difficulty: 'easy',
     basePortions: 1,
-    pieces: 8,
-    image:
-      'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80',
+    image: IMG.phil3,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -438,24 +758,89 @@ export const ROLLS = [
     steps: {
       eng: [
         'Spread sushi rice over the half nori sheet and flip onto the mat.',
-        'Fill with salmon strips and avocado.',
-        'Roll tightly into a clean uramaki cylinder.',
-        'Coat the exterior evenly with tobiko roe and slice into 8 pieces.',
+        'Fill with salmon and avocado, roll tightly.',
+        'Coat the exterior with tobiko roe and slice into 8 pieces.',
       ],
       ua: [
         'Розподіліть рис по листу норі та переверніть на килимок.',
-        'Викладіть брусочки лосося та авокадо.',
-        'Щільно скрутіть рол урамакі.',
-        'Обваляйте зовнішню сторону в ікрі тобіко та наріжте на 8 шматочків.',
+        'Викладіть лосось і авокадо, щільно скрутіть.',
+        'Обваляйте в ікрі тобіко та наріжте на 8 частин.',
+      ],
+    },
+  },
+  {
+    id: 'california-eel',
+    category: 'california',
+    tags: ['eel', 'no-cheese'],
+    name: { eng: 'Eel California', ua: 'Каліфорнія з вугром' },
+    description: {
+      eng: 'Roasted unagi eel and cucumber coated in toasted sesame and unagi glaze.',
+      ua: 'Копчений вугор і огірок у кунжуті із тонкою цівкою соусу унагі.',
+    },
+    prepTime: 22,
+    difficulty: 'easy',
+    basePortions: 1,
+    image: IMG.baked2,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 130, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'unagi', name: { eng: 'Roasted eel', ua: 'Копчений вугор' }, amount: 55, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+      { id: 'sesame', name: { eng: 'Toasted sesame', ua: 'Кунжут' }, amount: 12, unit: { eng: 'g', ua: 'г' } },
+      { id: 'unagi-sauce', name: { eng: 'Unagi glaze', ua: 'Соус унагі' }, amount: 12, unit: { eng: 'ml', ua: 'мл' } },
+    ],
+    steps: {
+      eng: [
+        'Roll unagi and cucumber inside-out and coat with toasted sesame.',
+        'Slice into 8 pieces and finish with unagi glaze.',
+      ],
+      ua: [
+        'Скрутіть вугор і огірок навиворіт та обваляйте в кунжуті.',
+        'Наріжте на 8 частин і полийте соусом унагі.',
+      ],
+    },
+  },
+  {
+    id: 'california-veg',
+    category: 'california',
+    tags: ['veg', 'no-cheese'],
+    name: { eng: 'Avocado Cucumber California', ua: 'Каліфорнія овочева' },
+    description: {
+      eng: 'Crisp cucumber, ripe avocado, and sweet bell pepper rolled in sesame.',
+      ua: 'Хрусткий огірок, стигле авокадо та солодкий перець у кунжуті.',
+    },
+    prepTime: 18,
+    difficulty: 'easy',
+    basePortions: 1,
+    image: IMG.cal1,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 125, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'avocado', name: { eng: 'Ripe avocado', ua: 'Стигле авокадо' }, amount: 40, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 35, unit: { eng: 'g', ua: 'г' } },
+      { id: 'pepper', name: { eng: 'Red bell pepper', ua: 'Солодкий перець' }, amount: 25, unit: { eng: 'g', ua: 'г' } },
+      { id: 'sesame', name: { eng: 'Toasted sesame', ua: 'Кунжут' }, amount: 12, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Coat half a nori sheet with rice and sprinkle sesame evenly.',
+        'Fill with avocado, cucumber, and bell pepper.',
+        'Roll tightly and slice into 8 pieces.',
+      ],
+      ua: [
+        'Нанесіть рис на половину листа норі та посипте кунжутом.',
+        'Викладіть авокадо, огірок і солодкий перець.',
+        'Щільно скрутіть і наріжте на 8 шматочків.',
       ],
     },
   },
 
-  // FUTOMAKI
+  // ======================== FUTOMAKI (4) ========================
   {
     id: 'futomaki-garden',
     category: 'futomaki',
-    name: { eng: 'Garden Futomaki', ua: 'Футомакі з овочами та тамаго' },
+    tags: ['veg', 'no-cheese'],
+    name: { eng: 'Garden Futomaki', ua: 'Футомакі овочевий з тамаго' },
     description: {
       eng: 'Traditional thick roll filled with sweet tamago, avocado, and cucumber.',
       ua: 'Традиційний товстий рол із ніжним омлетом тамаго, авокадо та огірком.',
@@ -463,9 +848,7 @@ export const ROLLS = [
     prepTime: 25,
     difficulty: 'medium',
     basePortions: 1,
-    pieces: 6,
-    image:
-      'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+    image: IMG.phil1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 170, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -476,25 +859,22 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Lay a whole nori sheet shiny-side down on the bamboo mat.',
-        'Spread rice across 85% of the sheet, leaving the far strip bare to seal.',
+        'Lay a whole nori sheet shiny-side down and spread rice across 85% of the sheet.',
         'Stack tamago, cucumber, avocado, and bell pepper firmly in the center.',
-        'Fold the mat over the filling and roll with steady, even pressure.',
-        'Dampen the bare nori edge slightly to seal, then cut into 6 thick slices.',
+        'Roll with steady pressure, seal the bare edge with water, and slice into 6 thick pieces.',
       ],
       ua: [
-        'Покладіть цілий лист норі глянцевою стороною донизу на килимок.',
-        'Розподіліть рис на 85% поверхні, залишивши вільний край для склеювання.',
-        'Викладіть тамаго, огірок, авокадо та перець щільно в центр.',
-        'Підгорніть килимок і скрутіть рол із рівномірним тиском.',
-        'Злегка зволожте край норі для фіксації та наріжте на 6 товстих шматочків.',
+        'Покладіть цілий лист норі глянцевою стороною донизу й нанесіть рис на 85% поверхні.',
+        'Викладіть тамаго, огірок, авокадо та перець у центр.',
+        'Щільно скрутіть, зафіксуйте край водою та наріжте на 6 товстих шматочків.',
       ],
     },
   },
   {
     id: 'futomaki-salmon',
     category: 'futomaki',
-    name: { eng: 'Salmon House Futomaki', ua: 'Фірмовий футомакі з лососем' },
+    tags: ['salmon'],
+    name: { eng: 'Salmon House Futomaki', ua: 'Футомакі з лососем' },
     description: {
       eng: 'Generous thick roll layering salmon, cream cheese, cucumber, and lettuce.',
       ua: 'Щільний великий рол із лососем, крем-сиром, огірком і хрустким листям салату.',
@@ -502,9 +882,7 @@ export const ROLLS = [
     prepTime: 25,
     difficulty: 'medium',
     basePortions: 1,
-    pieces: 6,
-    image:
-      'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=80',
+    image: IMG.baked1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 170, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
@@ -517,22 +895,85 @@ export const ROLLS = [
       eng: [
         'Spread sushi rice over a whole nori sheet leaving a 2 cm seal border.',
         'Arrange salmon, cream cheese, cucumber, and lettuce cleanly in the center.',
-        'Roll tightly into a thick, symmetrical cylinder.',
-        'Slice into 6 substantial pieces using a wet blade.',
+        'Roll tightly into a symmetrical cylinder and slice into 6 pieces.',
       ],
       ua: [
         'Розподіліть рис по цілому листу норі, залишивши край 2 см.',
         'Викладіть лосось, крем-сир, огірок та листя салату по центру.',
-        'Щільно скрутіть у великий симетричний рол.',
-        'Наріжте на 6 великих шматочків вологим ножем.',
+        'Щільно скрутіть і наріжте на 6 великих шматочків.',
+      ],
+    },
+  },
+  {
+    id: 'futomaki-shrimp-spicy',
+    category: 'futomaki',
+    tags: ['shrimp', 'spicy', 'no-cheese'],
+    name: { eng: 'Spicy Shrimp Futomaki', ua: 'Футомакі спайсі з креветкою' },
+    description: {
+      eng: 'Plump tiger shrimp, crisp cucumber, avocado, and spicy chili mayo.',
+      ua: 'Соковита тигрова креветка, хрусткий огірок, авокадо та гострий соус спайсі.',
+    },
+    prepTime: 25,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.fried1,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 170, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'shrimp', name: { eng: 'Tiger shrimp', ua: 'Тигрова креветка' }, amount: 70, unit: { eng: 'g', ua: 'г' } },
+      { id: 'avocado', name: { eng: 'Ripe avocado', ua: 'Стигле авокадо' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+      { id: 'spicy-mayo', name: { eng: 'Spicy mayo', ua: 'Соус спайсі' }, amount: 25, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Spread rice over a whole nori sheet leaving a clean border.',
+        'Layer shrimp, avocado, and a generous line of spicy mayo.',
+        'Roll firmly and slice into 6 substantial pieces.',
+      ],
+      ua: [
+        'Розподіліть рис по цілому листу норі, залишивши вільний край.',
+        'Викладіть креветки, авокадо та смужку соусу спайсі.',
+        'Щільно скрутіть та наріжте на 6 частин.',
+      ],
+    },
+  },
+  {
+    id: 'futomaki-eel',
+    category: 'futomaki',
+    tags: ['eel'],
+    name: { eng: 'Unagi Classic Futomaki', ua: 'Футомакі з вугром' },
+    description: {
+      eng: 'Caramelized unagi eel, cream cheese, crisp cucumber, and sweet omelette.',
+      ua: 'Карамелізований вугор, крем-сир, хрусткий огірок і омлет тамаго.',
+    },
+    prepTime: 25,
+    difficulty: 'medium',
+    basePortions: 1,
+    image: IMG.baked2,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 170, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (whole)', ua: 'Лист норі (цілий)' }, amount: 1, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'unagi', name: { eng: 'Roasted eel', ua: 'Копчений вугор' }, amount: 70, unit: { eng: 'g', ua: 'г' } },
+      { id: 'tamago', name: { eng: 'Tamago omelette', ua: 'Омлет тамаго' }, amount: 35, unit: { eng: 'g', ua: 'г' } },
+      { id: 'cucumber', name: { eng: 'Fresh cucumber', ua: 'Свіжий огірок' }, amount: 30, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Spread rice onto the whole nori sheet and arrange unagi, tamago, and cucumber.',
+        'Roll tightly, seal with water, and slice into 6 pieces.',
+      ],
+      ua: [
+        'Нанесіть рис на цілий лист норі та викладіть вугор, тамаго й огірок.',
+        'Щільно скрутіть, зафіксуйте водою та наріжте на 6 шматочків.',
       ],
     },
   },
 
-  // MAKI
+  // ======================== MAKI (5) ========================
   {
     id: 'maki-salmon',
     category: 'maki',
+    tags: ['salmon', 'no-cheese'],
     name: { eng: 'Sake Maki (Salmon)', ua: 'Макі з лососем' },
     description: {
       eng: 'Clean hosomaki celebrating pure, chilled Atlantic salmon.',
@@ -541,9 +982,7 @@ export const ROLLS = [
     prepTime: 15,
     difficulty: 'easy',
     basePortions: 1,
-    pieces: 6,
-    image:
-      'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=800&q=80',
+    image: IMG.fried2,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 85, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -553,20 +992,19 @@ export const ROLLS = [
       eng: [
         'Place half a nori sheet rough-side up and spread a thin layer of rice.',
         'Lay a single neat strip of salmon straight down the middle.',
-        'Roll tightly in one confident motion using the bamboo mat.',
-        'Cut into 6 neat bite-sized pieces.',
+        'Roll tightly and cut into 6 bite-sized pieces.',
       ],
       ua: [
         'Покладіть половину листа норі шорсткою стороною догори та нанесіть тонкий шар рису.',
-        'Викладіть одну рівну смужку лосося точно по центру.',
-        'Щільно скрутіть рол одним впевненим рухом за допомогою килимка.',
-        'Наріжте на 6 охайних шматочків.',
+        'Викладіть смужку лосося точно по центру.',
+        'Щільно скрутіть і наріжте на 6 охайних шматочків.',
       ],
     },
   },
   {
     id: 'maki-cucumber',
     category: 'maki',
+    tags: ['veg', 'no-cheese'],
     name: { eng: 'Kappa Maki (Cucumber)', ua: 'Макі з огірком' },
     description: {
       eng: 'Refreshing, crisp cucumber center wrapped in toasted nori.',
@@ -575,9 +1013,7 @@ export const ROLLS = [
     prepTime: 10,
     difficulty: 'easy',
     basePortions: 1,
-    pieces: 6,
-    image:
-      'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&q=80',
+    image: IMG.cal1,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 85, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -586,22 +1022,21 @@ export const ROLLS = [
     ],
     steps: {
       eng: [
-        'Spread a thin, even layer of rice on half a nori sheet.',
-        'Place seeded cucumber batons in the center and sprinkle lightly with sesame.',
-        'Roll snugly into a compact cylinder.',
-        'Halve the roll, then cut each half into 3 even pieces.',
+        'Spread a thin layer of rice on half a nori sheet.',
+        'Place seeded cucumber batons in the center and sprinkle with sesame.',
+        'Roll snugly and slice into 6 even pieces.',
       ],
       ua: [
-        'Нанесіть тонкий рівний шар рису на половину листа норі.',
-        'Викладіть брусочки огірка без насіння по центру й злегка посипте кунжутом.',
-        'Щільно скрутіть компактний рол.',
-        'Розріжте рол навпіл, потім кожну половину на 3 рівні частини.',
+        'Нанесіть тонкий шар рису на половину листа норі.',
+        'Викладіть брусочки огірка без насіння й посипте кунжутом.',
+        'Щільно скрутіть і наріжте на 6 рівних частин.',
       ],
     },
   },
   {
     id: 'maki-tuna',
     category: 'maki',
+    tags: ['no-cheese'],
     name: { eng: 'Tekka Maki (Tuna)', ua: 'Макі з тунцем' },
     description: {
       eng: 'Deep ruby yellowfin tuna in a classic, balanced hosomaki.',
@@ -610,9 +1045,7 @@ export const ROLLS = [
     prepTime: 15,
     difficulty: 'easy',
     basePortions: 1,
-    pieces: 6,
-    image:
-      'https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=800&q=80',
+    image: IMG.baked2,
     ingredients: [
       { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 85, unit: { eng: 'g', ua: 'г' } },
       { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
@@ -621,15 +1054,70 @@ export const ROLLS = [
     steps: {
       eng: [
         'Spread seasoned rice thinly over the half nori sheet.',
-        'Center a clean strip of chilled tuna.',
-        'Roll firmly with the bamboo mat to keep the square-round shape.',
-        'Slice cleanly into 6 pieces.',
+        'Center a clean strip of chilled tuna, roll firmly, and slice into 6 pieces.',
       ],
       ua: [
-        'Тонко розподіліть заправлений рис по половині листа норі.',
-        'Викладіть рівний брусочок охолодженого тунця по центру.',
-        'Щільно скрутіть килимком, зберігаючи чітку форму.',
-        'Акуратно наріжте на 6 частин.',
+        'Тонко розподіліть рис по половині листа норі.',
+        'Викладіть брусочок тунця по центру, щільно скрутіть і наріжте на 6 частин.',
+      ],
+    },
+  },
+  {
+    id: 'maki-avocado',
+    category: 'maki',
+    tags: ['veg', 'no-cheese'],
+    name: { eng: 'Avocado Maki', ua: 'Макі з авокадо' },
+    description: {
+      eng: 'Buttery ripe avocado in a crisp, minimalist nori roll.',
+      ua: 'Маслянисте стигле авокадо в лаконічному хрусткому норі.',
+    },
+    prepTime: 10,
+    difficulty: 'easy',
+    basePortions: 1,
+    image: IMG.phil2,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 85, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'avocado', name: { eng: 'Ripe avocado', ua: 'Стигле авокадо' }, amount: 40, unit: { eng: 'g', ua: 'г' } },
+    ],
+    steps: {
+      eng: [
+        'Spread seasoned rice on half a nori sheet.',
+        'Place ripe avocado strips down the center, roll tightly, and cut into 6 pieces.',
+      ],
+      ua: [
+        'Розподіліть рис по половині листа норі.',
+        'Викладіть скибочки авокадо по центру, щільно скрутіть і наріжте на 6 частин.',
+      ],
+    },
+  },
+  {
+    id: 'maki-eel',
+    category: 'maki',
+    tags: ['eel', 'no-cheese'],
+    name: { eng: 'Unagi Maki (Eel)', ua: 'Макі з вугром' },
+    description: {
+      eng: 'Sweet roasted eel finished with a light brush of unagi glaze.',
+      ua: 'Ніжний копчений вугор із легкою ноткою соусу унагі.',
+    },
+    prepTime: 15,
+    difficulty: 'easy',
+    basePortions: 1,
+    image: IMG.phil3,
+    ingredients: [
+      { id: 'rice', name: { eng: 'Seasoned sushi rice', ua: 'Заправлений рис для суші' }, amount: 85, unit: { eng: 'g', ua: 'г' } },
+      { id: 'nori', name: { eng: 'Nori sheet (half cut)', ua: 'Лист норі (половина)' }, amount: 0.5, unit: { eng: 'sheet', ua: 'лист' } },
+      { id: 'unagi', name: { eng: 'Roasted eel', ua: 'Копчений вугор' }, amount: 40, unit: { eng: 'g', ua: 'г' } },
+      { id: 'unagi-sauce', name: { eng: 'Unagi glaze', ua: 'Соус унагі' }, amount: 10, unit: { eng: 'ml', ua: 'мл' } },
+    ],
+    steps: {
+      eng: [
+        'Spread rice thinly over half a nori sheet.',
+        'Add roasted eel in the center, roll tightly, slice into 6, and lightly drizzle unagi glaze.',
+      ],
+      ua: [
+        'Тонко нанесіть рис на половину листа норі.',
+        'Викладіть вугор по центру, щільно скрутіть, наріжте на 6 частин і злегка полийте соусом унагі.',
       ],
     },
   },

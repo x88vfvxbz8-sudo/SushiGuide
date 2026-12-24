@@ -134,6 +134,7 @@ export default function GuideModal({ roll, lang, t, onClose }) {
                   portions={portions}
                   onChange={setPortions}
                   t={t}
+                  mode={roll.portionMode || 'rolls'}
                 />
 
                 {/* Ingredients */}

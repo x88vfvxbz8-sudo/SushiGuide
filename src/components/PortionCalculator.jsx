@@ -29,7 +29,7 @@ export function formatScaledAmount(baseAmount, basePortions, selectedPortions, u
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1).replace(/\.0$/, '');
 }
 
-export default function PortionCalculator({ portions, onChange, t }) {
+export default function PortionCalculator({ portions, onChange, t, mode = 'rolls' }) {
   const safePortions = Number.isFinite(portions)
     ? Math.min(MAX_PORTIONS, Math.max(MIN_PORTIONS, portions))
     : MIN_PORTIONS;
@@ -42,7 +42,14 @@ export default function PortionCalculator({ portions, onChange, t }) {
     onChange(Math.min(MAX_PORTIONS, safePortions + 1));
   };
 
-  const unitLabel = safePortions === 1 ? t.rollUnit : t.rollsUnit;
+  const unitLabel =
+    mode === 'batch'
+      ? safePortions === 1
+        ? t.batchUnit
+        : t.batchesUnit
+      : safePortions === 1
+        ? t.rollUnit
+        : t.rollsUnit;
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-white/[0.08] bg-[#0E0E10] px-4 py-3">

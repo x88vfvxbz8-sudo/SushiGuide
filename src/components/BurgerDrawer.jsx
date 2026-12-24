@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronRight, X } from 'lucide-react';
+import { ChevronRight, Droplets, X } from 'lucide-react';
 
 const EASING = [0.22, 1, 0.36, 1];
 
@@ -10,6 +10,7 @@ export default function BurgerDrawer({
   categories,
   activeCategory,
   onSelectCategory,
+  onOpenRiceDressing,
   lang,
   t,
 }) {
@@ -105,10 +106,30 @@ export default function BurgerDrawer({
                   );
                 })}
               </nav>
-            </div>
 
-            <div className="border-t border-white/[0.08] px-5 py-4 text-xs text-[#9A9AA0]/80">
-              {t.footerNote}
+              {/* Essentials section */}
+              <div className="mt-8 border-t border-white/[0.08] pt-6">
+                <p className="mb-3 px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#9A9AA0]">
+                  {t.essentialsLabel}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onOpenRiceDressing();
+                    onClose();
+                  }}
+                  className="group flex w-full items-center justify-between rounded-md border border-transparent px-3 py-3 text-left text-[#9A9AA0] transition-colors hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-[#EAEAE6]"
+                >
+                  <div className="flex items-center gap-3">
+                    <Droplets className="h-4 w-4 text-[#C86D51]" />
+                    <span className="text-sm font-medium">
+                      {t.riceDressingMenu}
+                    </span>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-[#9A9AA0]/50 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+              </div>
             </div>
           </motion.aside>
         </div>
