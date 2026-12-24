@@ -28,6 +28,9 @@ export const translations = {
     searchPlaceholder: 'Search by name or ingredient...',
     decreasePortions: 'Decrease portions',
     increasePortions: 'Increase portions',
+    welcomeTitle: 'Welcome to SushiGuide',
+    welcomeSubtitle: 'Exact ratios, step-by-step roll guides, and rice preparation.',
+    enterSite: 'Open catalog',
     tags: {
       all: 'All',
       salmon: 'Salmon',
@@ -72,6 +75,9 @@ export const translations = {
     searchPlaceholder: 'Пошук за назвою або інгредієнтом...',
     decreasePortions: 'Зменшити порції',
     increasePortions: 'Збільшити порції',
+    welcomeTitle: 'Ласкаво просимо до SushiGuide',
+    welcomeSubtitle: 'Точні пропорції, покрокові рецепти ролів та правильний рис.',
+    enterSite: 'Перейти до каталогу',
     tags: {
       all: 'Усі',
       salmon: 'З лососем',

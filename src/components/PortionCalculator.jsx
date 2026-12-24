@@ -86,19 +86,43 @@ export default function PortionCalculator({ portions, onChange, t, mode = 'rolls
         </div>
 
         <div className="flex items-center gap-2">
-          <input
-            type="number"
-            inputMode="numeric"
-            min={MIN_GRAMS}
-            max={MAX_GRAMS}
-            step={50}
-            value={safeGrams}
-            onChange={handleInputChange}
-            onBlur={handleBlur}
-            aria-label={t.cookedRiceLabel}
-            className="h-9 w-28 rounded-md border border-white/[0.12] bg-[#161619] px-3 text-right text-sm font-medium tabular-nums text-[#EAEAE6] transition-colors focus:border-[#C86D51] focus:outline-none"
-          />
-          <span className="text-sm text-[#9A9AA0]">{t.gramsUnit}</span>
+          <button
+            type="button"
+            onClick={() => onChange(Math.max(MIN_GRAMS, safeGrams - 50))}
+            disabled={safeGrams <= MIN_GRAMS}
+            aria-label={t.decreasePortions}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#161619] text-[#EAEAE6] transition-colors hover:border-white/25 hover:text-[#C86D51] disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            <Minus className="h-4 w-4" />
+          </button>
+
+          <div className="relative flex items-center">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={MIN_GRAMS}
+              max={MAX_GRAMS}
+              step={50}
+              value={safeGrams}
+              onChange={handleInputChange}
+              onBlur={handleBlur}
+              aria-label={t.cookedRiceLabel}
+              className="h-9 w-24 rounded-md border border-white/[0.12] bg-[#161619] px-2 pr-7 text-right text-sm font-medium tabular-nums text-[#EAEAE6] transition-colors focus:border-[#C86D51] focus:outline-none"
+            />
+            <span className="pointer-events-none absolute right-2.5 text-xs text-[#9A9AA0]">
+              {t.gramsUnit}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onChange(Math.min(MAX_GRAMS, safeGrams + 50))}
+            disabled={safeGrams >= MAX_GRAMS}
+            aria-label={t.increasePortions}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#161619] text-[#EAEAE6] transition-colors hover:border-white/25 hover:text-[#C86D51] disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            <Plus className="h-4 w-4" />
+          </button>
         </div>
       </div>
     );

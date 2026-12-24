@@ -7,6 +7,7 @@ import Header from './components/Header';
 import BurgerDrawer from './components/BurgerDrawer';
 import RollCard from './components/RollCard';
 import GuideModal from './components/GuideModal';
+import WelcomeScreen from './components/WelcomeScreen';
 
 const STORAGE_LANG_KEY = 'sushiguide_lang';
 const EASING = [0.22, 1, 0.36, 1];
@@ -27,6 +28,7 @@ export default function App() {
   const [selectedRoll, setSelectedRoll] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTag, setActiveTag] = useState('all');
+  const [showWelcome, setShowWelcome] = useState(true);
 
   useEffect(() => {
     try {
@@ -221,6 +223,14 @@ export default function App() {
         lang={lang}
         t={t}
         onClose={() => setSelectedRoll(null)}
+      />
+
+      <WelcomeScreen
+        isVisible={showWelcome}
+        onEnter={() => setShowWelcome(false)}
+        lang={lang}
+        onLangChange={setLang}
+        t={t}
       />
     </div>
   );
