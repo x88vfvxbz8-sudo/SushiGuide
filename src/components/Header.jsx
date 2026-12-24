@@ -55,7 +55,7 @@ export default function Header({
         {/* Brand logo + SushiGuide wordmark */}
         <div className="flex shrink-0 items-center gap-2.5">
           <img
-            src="/logo.png"
+            src={`${import.meta.env.BASE_URL}logo.png`}
             alt=""
             className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
           />

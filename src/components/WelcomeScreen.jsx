@@ -64,7 +64,7 @@ export default function WelcomeScreen({ isVisible, onEnter, lang, onLangChange, 
             className="flex max-w-md flex-col items-center"
           >
             <img
-              src="/logo.png"
+              src={`${import.meta.env.BASE_URL}logo.png`}
               alt={t.brand}
               className="h-36 w-36 object-contain sm:h-44 sm:w-44"
             />
